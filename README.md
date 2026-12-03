@@ -8,40 +8,37 @@
 
 ## Selected application
 Pharmacia, a PHP/MySQL pharmacy application with an HTML/CSS/JavaScript interface.
-Original system: https://github.com/Varshini-E/Pharmacy-Management-System
-Documentation repository: https://github.com/IbrahimShamout/pharmacy-management-system-documentation
+Original system: [https://github.com/Varshini-E/Pharmacy-Management-System](https://github.com/Varshini-E/Pharmacy-Management-System)
+Documentation repository: [https://github.com/IbrahimShamout/pharmacy-management-system-documentation](https://github.com/IbrahimShamout/pharmacy-management-system-documentation)
 The student documents the system and does not claim authorship of the upstream application.
 
 ## Review scope and status
-Revision 2 replaces the previous draft based on a different, unsuitable reference.
-The upstream root listing and README were reviewed on November 23, 2026.
-Observed artifacts: PHARMACY/, Screenshots/, pharmacy.sql, ER_Diagram.png, RelationalModel.png and README.md.
-No local installation, detailed PHP/SQL inspection or runtime testing has been completed as part of this review.
+Revision 3 (M2) adds the Software Requirements Specification.
+The requirements were extracted from the upstream source files and database script: pharmacy.sql, config.php, the login/logout pages, the admin and pharmacist dashboards, the inventory, customer and employee pages, the point-of-sale pages and expiryreport.php.
+Not reviewed: the supplier, purchase, sales-view, salesitems-view, stockreport and salesreport pages. They are listed as not reviewed in the SRS and no requirement is claimed for them.
+No runtime testing has been completed. The finding KI-05 in the SRS is derived from code reading and is not confirmed by running the system.
 Instructor approval and the source commit identifier remain to be confirmed.
-
-## Functional scope (reported by upstream README)
-- Admin: inventory, suppliers, purchases, employees, customers, sales and reports.
-- Pharmacist: view inventory, view limited customer details, add customers and record sales.
-Specific low-stock and expiry alerts are NOT verified and are not claimed as implemented.
-Existing ER and relational-model diagrams must be reviewed, not treated as missing.
 
 ## M1 documents
 - M1_Documentation_Plan.docx
 - M1_Documentation_Gap_Analysis.docx
 - M1_Task_and_Contribution_Distribution.docx
 
-M1 documents are preliminary evidence-based drafts, not proof of completed installation or testing.
-M2 requirements and installation guide, M3 design, and M4 final documentation are planned; dates require confirmation.
+## M2 documents
+- [M2_SRS.md](M2_SRS.md) - Software Requirements Specification (Markdown version)
+- Pharmacia_SRS_M2.pdf - Software Requirements Specification (PDF)
+- Pharmacia_SRS_M2.docx - Software Requirements Specification (Word)
+The SRS contains 36 functional and 12 non-functional requirements and a traceability matrix linking each requirement to source files and database routines.
 
 ## Documentation references
-ISO/IEC/IEEE 29148 for organizing requirements; IEEE 1016 for design descriptions.
+IEEE 830 for the structure of the SRS; ISO/IEC/IEEE 29148 for organizing requirements; IEEE 1016 for design descriptions.
 No claim of full formal compliance is made.
 
 ## Next verification activities
 1. Record the exact upstream revision and obtain instructor approval.
-2. Inspect PHP files and SQL definitions.
+2. Review the supplier, purchase and report pages that were not available for the M2 review.
 3. Compare the existing diagrams against the database.
-4. Install in an isolated local environment with test data and validate workflows.
+4. Install in an isolated local environment with test data and validate workflows, including KI-05.
 5. Update gap findings, task status and installation instructions with evidence.
 
 ## Attribution and reuse
