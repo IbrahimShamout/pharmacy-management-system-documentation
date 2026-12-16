@@ -45,3 +45,8 @@ No claim of full formal compliance is made.
 This repository contains student documentation. No upstream application code is included.
 No license file was visible in the reviewed upstream root listing; verify reuse permission before redistributing source code.
 Do not publish real patient/customer data or credentials. The university ID above will be public if this repository is public.
+## M3 - Software Design Description (SDD)
+
+- [M3_SDD.md](M3_SDD.md) - the SDD with architecture views and UML diagrams
+- [Pharmacia_SDD_M3.pdf](Pharmacia_SDD_M3.pdf) - PDF version
+- [M3_Discussion_Notes.md](M3_Discussion_Notes.md) - discussion notes
