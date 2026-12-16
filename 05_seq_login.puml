@@ -1,0 +1,23 @@
+@startuml
+title SD-1: Pharmacist login (mainpage1.php)
+autonumber
+actor "Pharmacist" as P
+participant "Browser" as B
+participant "mainpage1.php" as M
+database "MySQL (pharmacy)" as D
+participant "pharmmainpage.php" as PM
+P -> B : Enter username and password, click Submit
+B -> M : POST uname, pwd (button submit)
+M -> D : SELECT e_id FROM emplogin WHERE e_username='..' AND e_pass='..'
+D --> M : matching row / no row
+alt no matching row
+M --> B : Show "Invalid username or password!"
+else valid credentials
+M -> M : session_start(); $_SESSION['user'] = e_id
+M --> B : Redirect to pharmmainpage.php
+B -> PM : GET pharmmainpage.php
+PM -> D : SELECT E_FNAME FROM EMPLOYEE WHERE E_ID = session user
+D --> PM : first name
+PM --> B : Pharmacist dashboard (Logout, signed in as name)
+end
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+title SD-3: Administrator views the expiry report (expiryreport.php)
+autonumber
+actor "Administrator" as A
+participant "Browser" as B
+participant "expiryreport.php" as E
+database "MySQL (pharmacy)" as D
+A -> B : Menu: Reports > Medicines - Soon to Expire
+B -> E : GET expiryreport.php
+E -> D : CALL EXPIRY()
+D -> D : SELECT ... FROM purchase WHERE exp_date BETWEEN CURDATE() AND CURDATE() + 6 months
+D --> E : purchase rows
+E --> B : Table of purchases; expiry date shown in red
+@enduml

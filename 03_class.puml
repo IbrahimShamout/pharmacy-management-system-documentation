@@ -1,0 +1,92 @@
+@startuml
+title Pharmacia - Domain Class Diagram (derived from pharmacy.sql)
+skinparam classAttributeIconSize 0
+hide circle
+class Admin {
+  +ID : decimal(7)  <<FK>>
+  +A_USERNAME : varchar(50)  <<PK>>
+  +A_PASSWORD : varchar(50)
+}
+class EmpLogin {
+  +E_ID : decimal(7)  <<FK>>
+  +E_USERNAME : varchar(20)  <<PK>>
+  +E_PASS : varchar(30)
+}
+class Employee {
+  +E_ID : decimal(7)  <<PK>>
+  +E_FNAME, E_LNAME : varchar(30)
+  +BDATE, E_JDATE : date
+  +E_AGE : int
+  +E_SEX : varchar(6)
+  +E_TYPE : varchar(20)
+  +E_SAL : decimal(8,2)
+  +E_PHNO : decimal(10)
+  +E_MAIL, E_ADD : varchar(40)
+}
+class Customer {
+  +C_ID : decimal(6)  <<PK>>
+  +C_FNAME, C_LNAME : varchar(30)
+  +C_AGE : int
+  +C_SEX : varchar(6)
+  +C_PHNO : decimal(10)  <<unique>>
+  +C_MAIL : varchar(40)  <<unique>>
+}
+class Meds {
+  +MED_ID : decimal(6)  <<PK>>
+  +MED_NAME : varchar(50)
+  +MED_QTY : int
+  +CATEGORY : varchar(20)
+  +MED_PRICE : decimal(6,2)
+  +LOCATION_RACK : varchar(30)
+  --
+  +SEARCH_INVENTORY(search)
+  +STOCK() : qty <= 50
+}
+class Suppliers {
+  +SUP_ID : decimal(3)  <<PK>>
+  +SUP_NAME : varchar(25)
+  +SUP_ADD : varchar(30)
+  +SUP_PHNO : decimal(10)
+  +SUP_MAIL : varchar(40)
+}
+class Purchase {
+  +P_ID : decimal(4)  <<PK>>
+  +MED_ID : decimal(6)  <<PK,FK>>
+  +SUP_ID : decimal(3)  <<FK>>
+  +P_QTY : int
+  +P_COST : decimal(8,2)
+  +PUR_DATE, MFG_DATE, EXP_DATE : date
+  --
+  +EXPIRY() : expiring in 6 months
+  +P_AMT(start,end) : decimal
+  <<trigger>> QTYINSERT / QTYDELETE / QTYUPDATE
+}
+class Sales {
+  +SALE_ID : int  <<PK>>
+  +C_ID : decimal(6)  <<FK>>
+  +E_ID : decimal(7)  <<FK>>
+  +S_DATE : date
+  +S_TIME : time
+  +TOTAL_AMT : decimal(8,2)
+  --
+  +TOTAL_AMT(id, OUT amt)
+  +S_AMT(start,end) : decimal
+  <<trigger>> SALE_ID_DELETE
+}
+class SalesItems {
+  +SALE_ID : int  <<PK,FK>>
+  +MED_ID : decimal(6)  <<PK,FK>>
+  +SALE_QTY : int
+  +TOT_PRICE : decimal(8,2)
+  --
+  <<trigger>> SALEINSERT / SALEDELETE
+}
+Admin "0..*" --> "1" Employee : ID -> E_ID
+EmpLogin "0..*" --> "1" Employee : E_ID
+Sales "*" --> "1" Customer : C_ID
+Sales "*" --> "1" Employee : E_ID
+Sales "1" *-- "*" SalesItems : SALE_ID
+SalesItems "*" --> "1" Meds : MED_ID
+Purchase "*" --> "1" Meds : MED_ID
+Purchase "*" --> "1" Suppliers : SUP_ID
+@enduml

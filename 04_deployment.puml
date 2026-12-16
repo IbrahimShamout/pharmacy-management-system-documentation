@@ -1,0 +1,17 @@
+@startuml
+title Pharmacia - Deployment Diagram (M3)
+node "Client device" as C {
+  node "Web browser" as BR
+}
+node "Server (XAMPP, per README)" as S {
+  node "Apache HTTP Server + PHP (7.2.x per SQL dump header)" as AP {
+    artifact "PHARMACY/*.php" as PHP
+    artifact "CSS and image files" as CSS
+  }
+  node "MySQL / MariaDB (10.4.x per SQL dump header)" as DB {
+    artifact "database: pharmacy\n(imported from pharmacy.sql)" as SQL
+  }
+}
+BR --> AP : HTTP\nlocalhost/PHARMACY/mainpage.php
+AP --> DB : mysqli\nhost localhost, user root
+@enduml

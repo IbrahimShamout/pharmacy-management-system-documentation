@@ -1,0 +1,37 @@
+@startuml
+title SD-2: Pharmacist records a sale (pharm-pos1.php, pharm-pos2.php)
+autonumber
+actor "Pharmacist" as P
+participant "Browser" as B
+participant "pharm-pos1.php" as P1
+participant "pharm-pos2.php" as P2
+database "MySQL (pharmacy)" as D
+P -> B : Select customer ID, click "Add to Proceed."
+B -> P1 : POST cid (custadd)
+P1 -> D : INSERT INTO sales(c_id, e_id) VALUES (cid, session user)
+P -> B : Select medicine name, click Search
+B -> P1 : POST med (search)
+P1 -> D : SELECT * FROM meds WHERE med_name = ..
+D --> P1 : medicine row: ID, quantity, price, rack
+P1 --> B : Show medicine details
+P -> B : Enter quantity, click "Add Medicine"
+B -> P1 : POST medid, mqty, mprice, mcqty (add)
+P1 -> D : SELECT sale_id FROM sales ORDER BY sale_id DESC LIMIT 1
+D --> P1 : latest sale_id
+alt quantity = 0 or quantity > available
+P1 --> B : Show "QUANTITY INVALID!"
+else quantity valid
+P1 -> D : INSERT INTO sales_items(sale_id, med_id, sale_qty, tot_price)
+D -> D : Trigger SALEINSERT: MED_QTY = MED_QTY - sale_qty
+P1 --> B : Show "View Order" link
+end
+B -> P2 : GET pharm-pos2.php?sid=..
+P2 -> D : SELECT items from sales_items; SELECT med_name, med_price FROM meds
+P2 --> B : Invoice table (with Delete links)
+P -> B : Click "Complete Order"
+B -> P2 : POST custadd
+P2 -> D : CALL TOTAL_AMT(@p0, @p1)
+D -> D : UPDATE sales SET S_DATE, S_TIME, TOTAL_AMT = SUM(TOT_PRICE)
+D --> P2 : @p1 = total amount
+P2 --> B : Show Total
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+title Pharmacia - Logical View (layers)
+skinparam packageStyle rectangle
+package "Presentation Layer (HTML5 / CSS3 / JavaScript in each page)" {
+  [Login pages] as L1
+  [Admin screens: dashboard, forms, tables] as L2
+  [Pharmacist screens: dashboard, POS, search] as L3
+  [Shared styles and menu script] as L4
+}
+package "Application Layer (procedural PHP scripts)" {
+  [Authentication and session] as A1
+  [Admin features: Inventory, Customers, Employees, POS, Expiry report] as A2
+  [Pharmacist features: Inventory search, Customers, POS] as A3
+}
+package "Data Access Layer" {
+  [config.php (mysqli connection)] as D1
+  [Inline SQL and CALL statements in scripts] as D2
+}
+package "Database Logic Layer (MySQL)" {
+  [Stored procedures and functions] as S1
+  [Triggers] as S2
+}
+package "Data Layer (MySQL)" {
+  [9 tables: admin, emplogin, employee, customer, meds, suppliers, purchase, sales, sales_items] as T1
+}
+L1 --> A1
+L2 --> A2
+L3 --> A3
+A1 --> D1
+A2 --> D1
+A3 --> D1
+D1 --> D2
+D2 --> S1
+D2 --> T1
+S1 --> T1
+S2 --> T1
+@enduml

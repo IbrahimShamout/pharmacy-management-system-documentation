@@ -1,0 +1,13 @@
+digraph G { rankdir=TB; fontname="Helvetica"; labelloc=t; label="Pharmacia - Logical View (layers)"; fontsize=16;
+node [shape=box,style="rounded,filled",fontname="Helvetica",fontsize=10]; edge [fontname="Helvetica",fontsize=9];
+subgraph cluster_p { label="Presentation Layer (HTML5 / CSS3 / JavaScript inside each page)"; style=filled; fillcolor="#F3F8FF"; node[fillcolor="#DCE9FA"];
+ L1 [label="Login pages"]; L2 [label="Admin screens\ndashboard, forms, tables"]; L3 [label="Pharmacist screens\ndashboard, POS, search"]; L4 [label="Shared styles and\nmenu script"]; }
+subgraph cluster_a { label="Application Layer (procedural PHP scripts)"; style=filled; fillcolor="#F4FBF0"; node[fillcolor="#DDEFD2"];
+ A1 [label="Authentication\nand session"]; A2 [label="Admin features\nInventory, Customers, Employees,\nPOS, Expiry report"]; A3 [label="Pharmacist features\nInventory search, Customers, POS"]; }
+subgraph cluster_d { label="Data Access Layer"; style=filled; fillcolor="#FFFBEA"; node[fillcolor="#FFF2CC"];
+ D1 [label="config.php\n(mysqli connection)"]; D2 [label="Inline SQL and CALL\nstatements in scripts"]; }
+subgraph cluster_s { label="Database Logic Layer (MySQL)"; style=filled; fillcolor="#FFF5F0"; node[fillcolor="#F8D9CC"];
+ S1 [label="Stored procedures\nand functions"]; S2 [label="Triggers"]; }
+subgraph cluster_t { label="Data Layer (MySQL)"; style=filled; fillcolor="#F5F5F5"; node[fillcolor="#E0E0E0"];
+ T1 [label="9 tables: admin, emplogin, employee, customer,\nmeds, suppliers, purchase, sales, sales_items"]; }
+L1->A1; L2->A2; L3->A3; A1->D1; A2->D1; A3->D1; D1->D2; D2->S1; D2->T1; S1->T1; S2->T1; }

@@ -1,0 +1,8 @@
+digraph G { rankdir=LR; fontname="Helvetica"; labelloc=t; label="Pharmacia - Deployment Diagram"; fontsize=16; node[fontname="Helvetica",fontsize=10]; edge[fontname="Helvetica",fontsize=9];
+subgraph cluster_c { label="Client device"; style=filled; fillcolor="#F3F8FF"; BR [shape=box3d,label="Web browser",style=filled,fillcolor="#DCE9FA"]; }
+subgraph cluster_s { label="Server (XAMPP, per README)"; style=filled; fillcolor="#F5F5F5";
+ subgraph cluster_ap { label="Apache HTTP Server + PHP\n(PHP 7.2.x per SQL dump header)"; style=filled; fillcolor="#F4FBF0";
+   PHP [shape=note,label="PHARMACY/*.php",style=filled,fillcolor="#DDEFD2"]; CSS [shape=note,label="CSS and image files",style=filled,fillcolor="#DDEFD2"]; }
+ subgraph cluster_db { label="MySQL / MariaDB\n(10.4.x per SQL dump header)"; style=filled; fillcolor="#FFFBEA";
+   SQL [shape=note,label="database: pharmacy\n(imported from pharmacy.sql)",style=filled,fillcolor="#FFF2CC"]; } }
+BR -> PHP [label="HTTP\nlocalhost/PHARMACY/mainpage.php"]; PHP -> SQL [label="mysqli\nhost localhost, user root"]; }

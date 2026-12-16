@@ -1,0 +1,39 @@
+digraph G {
+rankdir=LR; fontname="Helvetica"; node [fontname="Helvetica",fontsize=10,shape=box,style="rounded,filled",fillcolor="#EAF1FB",color="#2E5496"]; edge [fontname="Helvetica",fontsize=9];
+labelloc=t; label="Pharmacia - Component Diagram"; fontsize=16;
+BR [label="Web Browser",shape=box3d,fillcolor="#FFF2CC"];
+subgraph cluster_app { label="PHP Application (PHARMACY/ on Apache)"; style=dashed; color="#2E5496";
+AUTH [label="Authentication\nmainpage.php\nmainpage1.php\nlogout.php\nlogout1.php",fontsize=9];
+ADM [label="Admin Dashboard\nadminmainpage.php",fontsize=9];
+INV [label="Inventory Management\ninventory-add.php\ninventory-view.php\ninventory-update.php\ninventory-delete.php",fontsize=9];
+CUS [label="Customer Management\ncustomer-add.php\ncustomer-view.php\ncustomer-update.php\ncustomer-delete.php",fontsize=9];
+EMP [label="Employee Management\nemployee-add.php\nemployee-view.php\nemployee-update.php\nemployee-delete.php",fontsize=9];
+APOS [label="Admin Point of Sale\npos1.php",fontsize=9];
+REP [label="Expiry Report\nexpiryreport.php",fontsize=9];
+PDASH [label="Pharmacist Dashboard\npharmmainpage.php",fontsize=9];
+PINV [label="Pharmacist Inventory Search\npharm-inventory.php",fontsize=9];
+PCUS [label="Pharmacist Customers\npharm-customer.php\npharm-customer-view.php",fontsize=9];
+PPOS [label="Pharmacist Point of Sale\npharm-pos1.php\npharm-pos2.php\npharm-pos-delete.php",fontsize=9];
+CFG [label="DB Connection\nconfig.php",fillcolor="#E2F0D9"];
+UI [label="Shared UI assets\nnav2.css, form2-4.css,\nheader.css, login1.css, images",fillcolor="#F2F2F2"];
+}
+subgraph cluster_db { label="MySQL / MariaDB: pharmacy"; style=dashed; color="#7F6000"; node [fillcolor="#FFF2CC",color="#7F6000"];
+TBL [label="Tables (9)"]; RTN [label="Stored routines\nEXPIRY, SEARCH_INVENTORY, STOCK,\nTOTAL_AMT, S_AMT, P_AMT"]; TRG [label="Triggers (6)"]; }
+BR -> AUTH [label="HTTP"]; BR -> ADM [label="HTTP"]; BR -> PDASH [label="HTTP"];
+AUTH -> CFG [style=dashed,label="include",fontsize=7];
+INV -> CFG [style=dashed,label="include",fontsize=7];
+CUS -> CFG [style=dashed,label="include",fontsize=7];
+EMP -> CFG [style=dashed,label="include",fontsize=7];
+APOS -> CFG [style=dashed,label="include",fontsize=7];
+REP -> CFG [style=dashed,label="include",fontsize=7];
+PDASH -> CFG [style=dashed,label="include",fontsize=7];
+PINV -> CFG [style=dashed,label="include",fontsize=7];
+PCUS -> CFG [style=dashed,label="include",fontsize=7];
+PPOS -> CFG [style=dashed,label="include",fontsize=7];
+CFG -> TBL [label="mysqli\nlocalhost, root"];
+REP -> RTN [label="CALL EXPIRY"];
+PINV -> RTN [label="CALL SEARCH_INVENTORY"];
+PPOS -> RTN [label="CALL TOTAL_AMT"];
+PINV -> TBL [style=dashed,label="own mysqli_connect()"]; PCUS -> TBL [style=dashed,label="own mysqli_connect()"];
+RTN -> TBL [label="reads/updates"]; TRG -> TBL [label="adjusts stock"];
+}

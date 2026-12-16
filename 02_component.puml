@@ -1,0 +1,48 @@
+@startuml
+title Pharmacia - Component Diagram (M3)
+skinparam componentStyle rectangle
+left to right direction
+node "Web Browser" as BR
+package "PHP Application (PHARMACY/ on Apache)" {
+  component "Authentication\n(mainpage.php, mainpage1.php, logout.php, logout1.php)" as AUTH
+  component "Admin Dashboard\n(adminmainpage.php)" as ADM
+  component "Inventory Management\n(inventory-add.php, inventory-view.php, inventory-update.php, inventory-delete.php)" as INV
+  component "Customer Management\n(customer-add.php, customer-view.php, customer-update.php, customer-delete.php)" as CUS
+  component "Employee Management\n(employee-add.php, employee-view.php, employee-update.php, employee-delete.php)" as EMP
+  component "Admin Point of Sale\n(pos1.php)" as APOS
+  component "Expiry Report\n(expiryreport.php)" as REP
+  component "Pharmacist Dashboard\n(pharmmainpage.php)" as PDASH
+  component "Pharmacist Inventory Search\n(pharm-inventory.php)" as PINV
+  component "Pharmacist Customers\n(pharm-customer.php, pharm-customer-view.php)" as PCUS
+  component "Pharmacist Point of Sale\n(pharm-pos1.php, pharm-pos2.php, pharm-pos-delete.php)" as PPOS
+  component "DB Connection\n(config.php)" as CFG
+  component "Shared UI assets\n(nav2.css, form2-4.css, header.css, login1.css, images)" as UI
+}
+database "MySQL / MariaDB: pharmacy" {
+  component "Tables (9)" as TBL
+  component "Stored routines\nEXPIRY, SEARCH_INVENTORY, STOCK,\nTOTAL_AMT, S_AMT, P_AMT" as RTN
+  component "Triggers (6)" as TRG
+}
+BR --> AUTH : HTTP
+BR --> ADM : HTTP
+BR --> PDASH : HTTP
+AUTH ..> CFG : <<include>>
+INV ..> CFG : <<include>>
+CUS ..> CFG : <<include>>
+EMP ..> CFG : <<include>>
+APOS ..> CFG : <<include>>
+REP ..> CFG : <<include>>
+PDASH ..> CFG : <<include>>
+PINV ..> CFG : <<include>>
+PCUS ..> CFG : <<include>>
+PPOS ..> CFG : <<include>>
+CFG --> TBL : mysqli (localhost, root)
+REP --> RTN : CALL EXPIRY
+PINV --> RTN : CALL SEARCH_INVENTORY
+PPOS --> RTN : CALL TOTAL_AMT
+PINV ..> TBL : own mysqli_connect() in filtertable()
+PCUS ..> TBL : own mysqli_connect() in filtertable()
+RTN --> TBL : reads / updates
+TRG --> TBL : adjusts MED_QTY, deletes sale lines
+ADM ..> UI
+@enduml
