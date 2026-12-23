@@ -50,3 +50,11 @@ Do not publish real patient/customer data or credentials. The university ID abov
 - [M3_SDD.md](M3_SDD.md) - the SDD with architecture views and UML diagrams
 - [Pharmacia_SDD_M3.pdf](Pharmacia_SDD_M3.pdf) - PDF version
 - [M3_Discussion_Notes.md](M3_Discussion_Notes.md) - discussion notes
+
+
+## M4 - Code and Interface Documentation
+
+- [M4_Module_Interface_Specification.md](M4_Module_Interface_Specification.md) - module interface specification (replaces OpenAPI; the system has no API)
+- [Pharmacia_M4_Module_Interface_Spec.pdf](Pharmacia_M4_Module_Interface_Spec.pdf) - PDF version
+- [documented_source](documented_source) - PHP files with documentation comments
+- [README_M4.md](README_M4.md) - how to generate the Doxygen output (not run yet)
