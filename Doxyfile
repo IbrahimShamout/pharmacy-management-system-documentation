@@ -1,0 +1,12 @@
+PROJECT_NAME           = "Pharmacia - Code Documentation (M4)"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = documented_source
+FILE_PATTERNS          = *.php
+EXTENSION_MAPPING      = php=C++
+OPTIMIZE_OUTPUT_FOR_C  = NO
+EXTRACT_ALL            = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_OUTPUT            = html
+RECURSIVE              = NO
+SOURCE_BROWSER         = YES
